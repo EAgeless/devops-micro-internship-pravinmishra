@@ -18,7 +18,7 @@ Confirm that you are connected to your learning cluster and remove the previous 
 
 ### Evidence
 
-No screenshots required.
+
 
 ---
 
@@ -32,7 +32,7 @@ Create and enter a dedicated directory for this ReplicaSet lab.
 
 #### Screenshot 01 — Output of `pwd` showing the working directory ending in `/k8s-labs/replicasets`
 
-Add your screenshot here.
+![Output of `pwd`](screenshots/Wk-12-Ass-2-scrn-1.jpeg)
 
 ---
 
@@ -40,13 +40,13 @@ Add your screenshot here.
 
 **1. Why is it useful to keep Kubernetes manifests in organized directories?**
 
-Add your answer here.
+Organized directories make Kubernetes files easier to find, version-control, review, reuse, and maintain. Each lab or application can have its own folder, preventing confusion between Pod, ReplicaSet, Deployment, and Service manifests.
 
 ---
 
 **2. What file will you create in this directory for this assignment?**
 
-Add your answer here.
+nginx-replicaset.yaml
 
 ---
 
@@ -60,19 +60,19 @@ Create a ReplicaSet that maintains three NGINX Pods.
 
 #### Screenshot 02 — Completed `nginx-replicaset.yaml` manifest showing `replicas: 3`
 
-Add your screenshot here.
+![`nginx-replicaset.yaml` manifest](screenshots/Wk-12-Ass-2-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 03 — Output of `kubectl apply -f nginx-replicaset.yaml`
 
-Add your screenshot here.
+![`kubectl apply -f nginx-replicaset.yaml`](screenshots/Wk-12-Ass-2-scrn-3.jpeg)
 
 ---
 
 #### Screenshot 04 — Output of `kubectl get pods` showing three NGINX Pods with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![Output of `kubectl get pods`](screenshots/Wk-12-Ass-2-scrn-4.jpeg)
 
 ---
 
@@ -80,19 +80,20 @@ Add your screenshot here.
 
 **1. What does `replicas: 3` mean in this manifest?**
 
-Add your answer here.
+It tells Kubernetes to maintain three NGINX Pods at all times. If one is deleted or fails, the ReplicaSet creates a replacement to restore the desired count.
 
 ---
 
 **2. Why must `selector.matchLabels` match `template.metadata.labels`?**
 
-Add your answer here.
+The selector tells the ReplicaSet which Pods it manages. The Pod template labels must match that selector so newly created Pods are recognized and controlled by the ReplicaSet. Kubernetes requires the selector to match the Pod template labels.
+
 
 ---
 
 **3. What image and image tag are used for the NGINX container?**
 
-Add your answer here.
+nginx:1.21.1 — the official NGINX image with version tag 1.21.1
 
 ---
 
@@ -106,19 +107,19 @@ Delete one Pod managed by the ReplicaSet and observe Kubernetes automatically cr
 
 #### Screenshot 05 — Output of the command deleting one ReplicaSet-managed Pod
 
-Add your screenshot here.
+![command deleting one ReplicaSet-managed Pod](screenshots/Wk-12-Ass-2-scrn-5.jpeg)
 
 ---
 
 #### Screenshot 06 — Output of `kubectl get pods` showing the replacement Pod with a different name from the deleted Pod
 
-Add your screenshot here.
+![Output of `kubectl get pods`](screenshots/Wk-12-Ass-2-scrn-6.jpeg)
 
 ---
 
 #### Screenshot 07 — Output showing three NGINX Pods with `1/1` under `READY` and `Running` under `STATUS` again
 
-Add your screenshot here.
+![showing three NGINX Pods](screenshots/Wk-12-Ass-2-scrn-7.jpeg)
 
 ---
 
@@ -126,19 +127,19 @@ Add your screenshot here.
 
 **1. What happened after you deleted one Pod?**
 
-Add your answer here.
+Kubernetes deleted the selected Pod and automatically created a replacement Pod with a new name to restore the ReplicaSet’s desired count of three.
 
 ---
 
 **2. How does the ReplicaSet know that a replacement Pod is needed?**
 
-Add your answer here.
+The ReplicaSet continuously compares its desired replica count with the number of Pods matching its selector. When the count drops below three, it creates a new Pod from its Pod template.
 
 ---
 
 **3. What proves that auto-healing worked successfully?**
 
-Add your answer here.
+The deleted Pod disappeared, a new Pod with a different name appeared, and the ReplicaSet returned to three 1/1 Running Pods.
 
 ---
 
@@ -152,13 +153,13 @@ Scale the ReplicaSet from three NGINX Pods to five NGINX Pods by changing the YA
 
 #### Screenshot 08 — Updated `nginx-replicaset.yaml` showing `replicas: 5`
 
-Add your screenshot here.
+![`nginx-replicaset.yaml` showing `replicas: 5`](screenshots/Wk-12-Ass-2-scrn-8.jpeg)
 
 ---
 
 #### Screenshot 09 — Output of `kubectl get pods` showing five NGINX Pods with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![Output of `kubectl get pods`](screenshots/Wk-12-Ass-2-scrn-9.jpeg)
 
 ---
 
@@ -166,19 +167,19 @@ Add your screenshot here.
 
 **1. What change did you make to scale the ReplicaSet?**
 
-Add your answer here.
+I changed replicas: 3 to replicas: 5 in nginx-replicaset.yaml, saved the file, and reapplied it with kubectl apply -f nginx-replicaset.yaml
 
 ---
 
 **2. Did you manually create the additional Pods? Explain why or why not.**
 
-Add your answer here.
+No. I only changed the desired replica count in the YAML and reapplied the manifest. The ReplicaSet automatically created the two additional Pods to match the new desired count of five.
 
 ---
 
 **3. What would happen if you changed the replica count from five back to three?**
 
-Add your answer here.
+The ReplicaSet would detect that there are more Pods than desired and terminate two of them, returning the cluster to three running NGINX Pods.
 
 ---
 
@@ -200,13 +201,13 @@ Do not share sensitive information, cluster credentials, tokens, or kubeconfig d
 
 #### Screenshot 10 — Published LinkedIn post showing your name, the required explanation, and the attached Pod screenshot
 
-Add your screenshot here.
+![Published LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 ---
 
 ### Post Link
 
-Add the URL of your published LinkedIn post here.
+https://lnkd.in/p/dGKrbfqg
 
 ---
 

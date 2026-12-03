@@ -32,7 +32,7 @@ Create and enter the dedicated Deployment lab directory.
 
 #### Screenshot 01 — Output of `pwd` showing the directory ending in `/k8s-labs/deployments`
 
-Add your screenshot here.
+![Output of `pwd`](screenshots/Wk-12-Ass-3-scrn-1.jpeg)
 
 ---
 
@@ -46,13 +46,13 @@ Create a two-replica NGINX Deployment and verify the automatically managed Repli
 
 #### Screenshot 02 — Completed basic `nginx-deployment.yaml` showing two replicas and the initial NGINX image
 
-Add your screenshot here.
+![Successful apply output](screenshots/Wk-12-Ass-3-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 03 — Successful apply output and verification output showing the Deployment, its automatically created ReplicaSet, and two Pods with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![Successful apply output](screenshots/Wk-12-Ass-3-scrn-3.jpeg)
 
 ---
 
@@ -66,13 +66,13 @@ Configure RollingUpdate to maintain the desired available replica count during a
 
 #### Screenshot 04 — Updated YAML showing `RollingUpdate`, `maxSurge: 1`, and `maxUnavailable: 0`
 
-Add your screenshot here.
+![YAML showing `RollingUpdate`](screenshots/Wk-12-Ass-3-scrn-4.jpeg)
 
 ---
 
 #### Screenshot 05 — Successful apply output and Deployment details showing the configured rolling-update strategy
 
-Add your screenshot here.
+![Successful apply output](screenshots/Wk-12-Ass-3-scrn-5.jpeg)
 
 ---
 
@@ -86,25 +86,27 @@ Update NGINX to 1.23.1, observe the rollout, and return to the previous stable r
 
 #### Screenshot 06 — Image-update command and rollout status showing successful completion
 
-Add your screenshot here.
+![Image-update command](screenshots/Wk-12-Ass-3-scrn-6.jpeg)
 
 ---
 
 #### Screenshot 07 — ReplicaSet output showing the previous and updated ReplicaSets, and Deployment details showing `nginx:1.23.1`
 
-Add your screenshot here.
+![ReplicaSet output](screenshots/Wk-12-Ass-3-scrn-7.jpeg)
 
 ---
 
 #### Screenshot 08 — Rollback command and rollout status showing successful completion
 
-Add your screenshot here.
+![Rollback command and rollout status](screenshots/Wk-12-Ass-3-scrn-8.jpeg)
 
 ---
 
 #### Screenshot 09 — Rollout history and Deployment details showing the restored `nginx:1.21.1` image
 
-Add your screenshot here.
+![Rollout history and Deployment details](screenshots/Wk-12-Ass-3-scrn-9A.jpeg)
+
+![Rollout history and Deployment details](screenshots/Wk-12-Ass-3-scrn-9B.jpeg)
 
 ---
 
@@ -118,13 +120,13 @@ Scale the workload to five replicas and return it to two.
 
 #### Screenshot 10 — Scale-up command and output showing five Pods with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![Scale-up command and output](screenshots/Wk-12-Ass-3-scrn-10.jpeg)
 
 ---
 
 #### Screenshot 11 — Scale-down command and output showing the final two Pods with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![Scale-down command and output](screenshots/Wk-12-Ass-3-scrn-11.jpeg)
 
 ---
 
@@ -154,7 +156,7 @@ Today, I deployed NGINX, configured rolling updates, updated the container image
 
 I also scaled my Deployment from two Pods to five and back to two!
 
-[PASTE YOUR GENERATED LEADERBOARD MESSAGE AND LINK HERE]
+https://dmi.pravinmishra.com/s/EAgeless.html
 
 #DMIByPravinMishra #DevOps #Kubernetes
 
@@ -162,9 +164,8 @@ I also scaled my Deployment from two Pods to five and back to two!
 
 #### Screenshot 12 — Published WhatsApp Status showing your Kubernetes Deployment message and generated DMI leaderboard progress link
 
-Add your screenshot here.
+![Published WhatsApp Status](screenshots/Wk-12-Ass-3-WhatsApp.jpeg)
 
-A draft or editing screen is not sufficient.
 
 ---
 
@@ -172,7 +173,8 @@ A draft or editing screen is not sufficient.
 
 Write a short note explaining how Deployments manage ReplicaSets, perform rolling updates and rollbacks, and scale Pods.
 
-Add your answer here.
+A Deployment manages ReplicaSets to keep the desired number of application Pods running. When you update a Deployment, it creates a new ReplicaSet and gradually scales it up while scaling the old ReplicaSet down; this is called a rolling update and helps keep the application available during the change. If the new version causes problems, you can roll back to a previous revision because Kubernetes stores the Deployment’s revision history in its ReplicaSets. You can also scale a Deployment by changing its replica count, and the Deployment adjusts the ReplicaSet to create or remove Pods as needed.
+
 
 ---
 

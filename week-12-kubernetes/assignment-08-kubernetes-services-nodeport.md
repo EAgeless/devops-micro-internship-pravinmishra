@@ -20,17 +20,17 @@ Create and enter a dedicated directory for the NodePort Service lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/services/nodeport`
 
-Add your screenshot here.
+![working inside `~/k8s-labs/services/nodeport`](screenshots/Wk-12-Ass-8-scrn-1.jpeg)
 
 ### Notes
 
 **1. What is the difference between ClusterIP and NodePort?**
 
-Add your answer here.
+ClusterIP provides stable internal access; NodePort exposes the Service through a port on every node.
 
 **2. What does a NodePort Service allow users to do?**
 
-Add your answer here.
+NodePort allows users or systems outside the cluster to access an application through <node-ip>:<node-port>.
 
 ---
 
@@ -44,27 +44,27 @@ Create a healthy NGINX Deployment that can act as the backend for the NodePort S
 
 #### Screenshot 2 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![Completed `00-nginx-deploy.yaml`](screenshots/Wk-12-Ass-8-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 3 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![Output showing successful rollout](screenshots/Wk-12-Ass-8-scrn-3.jpeg)
 
 ### Notes
 
 **1. Which label will the NodePort Service use to find the NGINX Pods?**
 
-Add your answer here.
+The Service will use the app: nginx label.
 
 **2. Why must the Pods be ready before they can receive Service traffic?**
 
-Add your answer here.
+Pods must be Ready so the Service does not route traffic to unhealthy backends.
 
 **3. What port does the NGINX container listen on?**
 
-Add your answer here.
+NGINX listens on port 80.
 
 ---
 
@@ -78,31 +78,33 @@ Create a NodePort Service that exposes the NGINX application through a port on e
 
 #### Screenshot 4 — Completed `01-nginx-svc-nodeport.yaml` manifest
 
-Add your screenshot here.
+![Completed `01-nginx-svc-nodeport.yaml`](screenshots/Wk-12-Ass-8-scrn-4.jpeg)
 
 ---
 
 #### Screenshot 5 — Output showing the NodePort Service and its endpoints or EndpointSlices
 
-Add your screenshot here.
+![Output showing the NodePort Service](screenshots/Wk-12-Ass-8-scrn-5A.jpeg)
+
+![Output showing the NodePort Service](screenshots/Wk-12-Ass-8-scrn-5B.jpeg)
 
 ### Notes
 
 **1. What is the purpose of `type: NodePort`?**
 
-Add your answer here.
+type: NodePort exposes the Service through a port on every Kubernetes node.
 
 **2. What is the difference between `port`, `targetPort`, and `nodePort`?**
 
-Add your answer here.
+port: 80 is the Service port; targetPort: 80 is the NGINX container port; nodePort is the port opened on each node.
 
 **3. What NodePort was assigned or selected in your environment?**
 
-Add your answer here.
+Record the assigned NodePort, for example 30000–32767.
 
 **4. Why do Service endpoints need ready Pods?**
 
-Add your answer here.
+Endpoints must be Ready so traffic is only sent to healthy Pods.
 
 ---
 
@@ -116,13 +118,13 @@ Find a reachable node IP and access the NodePort Service.
 
 #### Screenshot 6 — Output of `kubectl get nodes -o wide`
 
-Add your screenshot here.
+![Output of `kubectl get nodes -o wide`](screenshots/Wk-12-Ass-8-scrn-6.jpeg)
 
 ---
 
 #### Screenshot 7 — Output showing the `tester` Pod running
 
-Add your screenshot here.
+![Output showing the `tester` Pod running](screenshots/Wk-12-Ass-8-scrn-7.jpeg)
 
 ---
 
@@ -130,21 +132,21 @@ Add your screenshot here.
 
 If neither route is supported by your environment, include the failed request output and ready endpoint evidence, and explain the limitation in your Notes.
 
-Add your screenshot here.
+![Successful NodePort response](screenshots/Wk-12-Ass-8-scrn-8.jpeg)
 
 ### Notes
 
 **1. Which node IP and NodePort did you test?**
 
-Add your answer here.
+Record the node IP and NodePort you tested.
 
 **2. Was your laptop able to reach the NodePort directly? Explain your result.**
 
-Add your answer here.
+Explain whether laptop access worked; Minikube may provide a tunnel URL rather than direct node access.
 
 **3. Why can external NodePort access behave differently in Minikube, kind, Docker Desktop, and cloud clusters?**
 
-Add your answer here.
+External access differs between Minikube, kind, Docker Desktop, and cloud clusters because of networking, NAT, firewalls, and node reachability.
 
 ---
 
@@ -160,33 +162,35 @@ Complete the Evidence and Notes below only if you attempted this optional task.
 
 #### Screenshot 9 — `02-nginx-svc-selector-broken.yaml` showing the incorrect selector
 
-Add your screenshot here.
+![`02-nginx-svc-selector-broken.yaml`](screenshots/Wk-12-Ass-8-scrn-9.jpeg)
 
 ---
 
 #### Screenshot 10 — Empty endpoints or EndpointSlice output after applying the broken selector
 
-Add your screenshot here.
+![Empty endpoints or EndpointSlice](screenshots/Wk-12-Ass-8-scrn-10A.jpeg)
+
+![Empty endpoints or EndpointSlice](screenshots/Wk-12-Ass-8-scrn-10B.jpeg)
 
 ---
 
 #### Screenshot 11 — Restored endpoints or EndpointSlices after applying the original Service manifest
 
-Add your screenshot here.
+![Restored endpoints or EndpointSlices](screenshots/Wk-12-Ass-8-scrn-11.jpeg)
 
 ### Notes
 
 **1. Why did the Service endpoints become empty?**
 
-Add your answer here.
+Endpoints became empty because the selector matched no Pods.
 
 **2. Why is NodePort only useful when matching ready Pods exist?**
 
-Add your answer here.
+NodePort is only useful when matching ready Pods exist.
 
 **3. How did you restore the backend connectivity?**
 
-Add your answer here.
+You restored connectivity by changing the selector back to app: nginx.
 
 ---
 
@@ -200,27 +204,27 @@ Delete one NGINX Pod and observe its replacement while the Service continues rou
 
 #### Screenshot 12 — Output of the Pod deletion command
 
-Add your screenshot here.
+![Output of the Pod deletion command](screenshots/Wk-12-Ass-8-scrn-12.jpeg)
 
 ---
 
 #### Screenshot 13 — Output showing the replacement Pod and two running, ready Pods
 
-Add your screenshot here.
+![Output showing the replacement Pod](screenshots/Wk-12-Ass-8-scrn-13.jpeg)
 
 ### Notes
 
 **1. What happened after you deleted one Pod?**
 
-Add your answer here.
+Kubernetes deleted the selected Pod and the Deployment’s ReplicaSet created a replacement.
 
 **2. Which Kubernetes resource created the replacement Pod?**
 
-Add your answer here.
+The ReplicaSet created the replacement Pod.
 
 **3. Why can the NodePort Service continue working during Pod churn?**
 
-Add your answer here.
+The NodePort Service can continue working because it routes traffic to remaining ready Pods while the replacement starts.
 
 ---
 
@@ -234,11 +238,11 @@ Share what you learned about NodePort Services, backend Pods, and network access
 
 #### Screenshot 14 — Published LinkedIn post about your NodePort Service lab
 
-Add your screenshot here.
+![LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 #### Linkedin post link
 
-Add your Linkdin post link.
+https://lnkd.in/p/dGKrbfqg
 
 ---
 

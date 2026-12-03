@@ -20,7 +20,7 @@ Create a clean working directory for all Pod-related files used in this lab.
 
 #### Screenshot 01 — Output of `pwd` showing the current directory ending in `/k8s-labs/pods`
 
-Add your screenshot here.
+![Output of `pwd`](screenshots/Wk-12-Ass-3-scrn-1.jpeg)
 
 ---
 
@@ -34,13 +34,13 @@ Create an NGINX Pod directly from the command line, verify that it is running, a
 
 #### Screenshot 02 — Output of `kubectl run nginx-pod --image=nginx` showing the creation message, and `kubectl get pods` showing `nginx-pod` with `1/1` under `READY` and `Running` under `STATUS`, before deletion
 
-Add your screenshot here.
+![Output of `kubectl run nginx-pod](screenshots/Wk-12-Ass-3-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 03 — Output of `kubectl delete pod nginx-pod` showing the successful deletion message
 
-Add your screenshot here.
+![Output of `kubectl delete pod nginx-pod`](screenshots/Wk-12-Ass-3-scrn-3.jpeg)
 
 ---
 
@@ -54,19 +54,19 @@ Define the NGINX Pod in a YAML file, apply the manifest, and verify the resultin
 
 #### Screenshot 04 — The filename `nginx-pod.yaml` and the complete YAML manifest with clear, readable indentation
 
-Add your screenshot here.
+![The filename `nginx-pod.yaml`](screenshots/Wk-12-Ass-3-scrn-4.jpeg)
 
 ---
 
 #### Screenshot 05 — Output of `kubectl apply -f nginx-pod.yaml` showing the successful creation message
 
-Add your screenshot here.
+![`kubectl apply -f nginx-pod.yaml`](screenshots/Wk-12-Ass-3-scrn-5.jpeg)
 
 ---
 
 #### Screenshot 06 — Output of `kubectl get pods` showing the declarative `nginx-pod` with `1/1` under `READY` and `Running` under `STATUS`
 
-Add your screenshot here.
+![`kubectl get pods` showing the declarative](screenshots/Wk-12-Ass-3-scrn-6.jpeg)
 
 ---
 
@@ -74,7 +74,7 @@ Add your screenshot here.
 
 **1. What is the difference between imperative and declarative Pod creation?**
 
-Add your answer here.
+A Deployment manages ReplicaSets to keep the desired number of application Pods running. When you update a Deployment, it creates a new ReplicaSet and gradually scales it up while scaling the old ReplicaSet down; this is called a rolling update and helps keep the application available during the change. If the new version causes problems, you can roll back to a previous revision because Kubernetes stores the Deployment’s revision history in its ReplicaSets. You can also scale a Deployment by changing its replica count, and the Deployment adjusts the ReplicaSet to create or remove Pods as needed.
 
 ---
 
@@ -88,13 +88,13 @@ Inspect the running Pod, view its logs, and open a shell inside the NGINX contai
 
 #### Screenshot 07 — Output of `kubectl describe pod nginx-pod` showing the Pod name, `app=nginx` label, `Running` status, container name, and NGINX image
 
-Add your screenshot here.
+![Output of `kubectl describe pod nginx-pod](screenshots/Wk-12-Ass-3-scrn-7.jpeg)
 
 ---
 
 #### Screenshot 08 — Output of `kFilename: `08-pod-logs.png`
 
-Add your screenshot here.
+![Output of `kFilename: `08-pod-logs.png`](screenshots/Wk-12-Ass-3-scrn-8.jpeg)
 
 If no logs appear, add a caption stating that the command completed without output.
 
@@ -102,7 +102,9 @@ If no logs appear, add a caption stating that the command completed without outp
 
 #### Screenshot 09 — Container shell opened using `kubectl exec -it nginx-pod -- /bin/bash`, showing `cd /usr/share/nginx/html`, `pwd`, and `ls -la`, with the directory path and default NGINX files visible before exiting
 
-Add your screenshot here.
+![Container shell opened](screenshots/Wk-12-Ass-3-scrn-9A.jpeg)
+
+![Container shell opened](screenshots/Wk-12-Ass-3-scrn-9B.jpeg)
 
 ---
 
@@ -132,13 +134,15 @@ Today, I deployed an NGINX Pod using both imperative kubectl commands and a decl
 
 I also checked its status, inspected its details, viewed its logs, and accessed the container shell.
 
-[PASTE YOUR GENERATED LEADERBOARD MESSAGE AND LINK HERE]
+I just completed 11/14 weeks of the DevOps Micro Internship — Cohort 3 · Live! � https://dmi.pravinmishra.com/s/EAgeless.html?utm_source=dmi&utm_medium=share&utm_campaign=badge-share-hero-whatsapp
 
 #DMIByPravinMishra #DevOps #Kubernetes
 
 **Screenshots Required**
 
 - **Screenshot 10 — `10-whatsapp-status.png`:** Published WhatsApp Status showing your Kubernetes Pod message and generated DMI leaderboard progress link.
+
+![10-whatsapp-status.png](screenshots/Wk-12-Ass-3-WhatsApp.jpeg)
 
 ---
 

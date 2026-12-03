@@ -32,7 +32,7 @@ Create and enter a dedicated directory for the readiness-probe lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/health-probes-readiness`
 
-Add your screenshot here.
+![working inside `~/k8s-labs/health-probes-readiness`](screenshots/Wk-12-Ass-5-scrn-1.jpeg)
 
 ---
 
@@ -40,11 +40,11 @@ Add your screenshot here.
 
 **1. What is the purpose of a readiness probe?**
 
-Add your answer here.
+A readiness probe tells Kubernetes whether a Pod can safely receive traffic.
 
 **2. Why is a Pod being Running not always enough to confirm it can serve traffic?**
 
-Add your answer here.
+Running only means the container process is running; the application may still be starting, loading configuration, or waiting for a dependency.
 
 ---
 
@@ -58,19 +58,19 @@ Create a baseline NGINX Deployment with two replicas and no readiness probe.
 
 #### Screenshot 2 — Completed `00-nginx-deploy-baseline.yaml` manifest
 
-Add your screenshot here.
+![Completed `00-nginx-deploy-baseline.yaml`](screenshots/Wk-12-Ass-5-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 3 — Output showing a successful rollout and two running NGINX Pods
 
-Add your screenshot here.
+![successful rollout and two running NGINX Pods](screenshots/Wk-12-Ass-5-scrn-3.jpeg)
 
 ---
 
 #### Screenshot 4 — Relevant output from `kubectl describe deployment nginx-deployment`
 
-Add your screenshot here.
+![output from `kubectl describe deployment nginx-deployment`](screenshots/Wk-12-Ass-5-scrn-4.jpeg)
 
 ---
 
@@ -78,15 +78,15 @@ Add your screenshot here.
 
 **1. How many replicas does this Deployment maintain?**
 
-Add your answer here.
+This Deployment maintains 2 replicas.
 
 **2. What does `maxUnavailable: 0` mean during a rolling update?**
 
-Add your answer here.
+maxUnavailable: 0 means Kubernetes will not remove an old healthy Pod until a new Pod is Ready.
 
 **3. Is a readiness probe configured in this baseline Deployment?**
 
-Add your answer here.
+No readiness probe is configured in the baseline manifest.
 
 ---
 
@@ -100,19 +100,19 @@ Add an HTTP readiness probe so Kubernetes checks whether each NGINX container is
 
 #### Screenshot 5 — Completed `01-nginx-deploy-readiness.yaml` manifest showing the readiness probe
 
-Add your screenshot here.
+![Completed `01-nginx-deploy-readiness.yaml`](screenshots/Wk-12-Ass-5-scrn-5.jpeg)
 
 ---
 
 #### Screenshot 6 — Output of the successful rollout and ready Pods
 
-Add your screenshot here.
+![Output of the successful rollout and ready Pods](screenshots/Wk-12-Ass-5-scrn-6.jpeg)
 
 ---
 
 #### Screenshot 7 — Pod description showing readiness conditions and readiness probe details
 
-Add your screenshot here.
+![Pod description showing readiness](screenshots/Wk-12-Ass-5-scrn-7.jpeg)
 
 ---
 
@@ -120,19 +120,19 @@ Add your screenshot here.
 
 **1. What path and port does the readiness probe check?**
 
-Add your answer here.
+The probe checks GET / on port 80.
 
 **2. What does `initialDelaySeconds: 2` do?**
 
-Add your answer here.
+initialDelaySeconds: 2 waits 2 seconds before the first probe.
 
 **3. What does `periodSeconds: 5` do?**
 
-Add your answer here.
+periodSeconds: 5 checks every 5 seconds.
 
 **4. What must happen before Kubernetes considers this Pod ready?**
 
-Add your answer here.
+Kubernetes considers the Pod Ready only after the HTTP request to / succeeds.
 
 ---
 
@@ -146,25 +146,25 @@ Intentionally fail the readiness probe, observe the NotReady behavior, and then 
 
 #### Screenshot 8 — `02-nginx-readiness-broken.yaml` showing `/does-not-exist`
 
-Add your screenshot here.
+![`02-nginx-readiness-broken.yaml`](screenshots/Wk-12-Ass-5-scrn-8.jpeg)
 
 ---
 
 #### Screenshot 9 — Output showing the rollout timeout or incomplete rollout
 
-Add your screenshot here.
+![showing the rollout timeout](screenshots/Wk-12-Ass-5-scrn-9.jpeg)
 
 ---
 
 #### Screenshot 10 — Pod details showing `Ready: False` or readiness-probe failure events
 
-Add your screenshot here.
+![od details showing `Ready: False`](screenshots/Wk-12-Ass-5-scrn-10.jpeg)
 
 ---
 
 #### Screenshot 11 — Output showing successful rollout and ready Pods after the fix
 
-Add your screenshot here.
+![successful rollout and ready Pods](screenshots/Wk-12-Ass-5-scrn-11.jpeg)
 
 ---
 
@@ -172,19 +172,19 @@ Add your screenshot here.
 
 **1. Why did the readiness probe fail?**
 
-Add your answer here.
+The probe failed because /does-not-exist returns an HTTP error.
 
 **2. What happened to the Pod readiness status?**
 
-Add your answer here.
+The new Pod’s readiness status became False.
 
 **3. Why did the rollout fail to complete?**
 
-Add your answer here.
+The rollout could not complete because Kubernetes will not remove healthy old Pods while the replacement is NotReady.
 
 **4. How did you restore the Deployment successfully?**
 
-Add your answer here.
+You restored it by changing the probe path back to /.
 
 ---
 
@@ -198,37 +198,37 @@ Observe how readiness prevents a bad new Pod from replacing healthy Pods during 
 
 #### Screenshot 12 — Successful update command and rollout status
 
-Add your screenshot here.
+![Successful update command and rollout status](screenshots/Wk-12-Ass-5-scrn-12.jpeg)
 
 ---
 
 #### Screenshot 13 — ReplicaSets and Pods after the successful rolling update
 
-Add your screenshot here.
+![ReplicaSets and Pods after the successful rolling update](screenshots/Wk-12-Ass-5-scrn-13.jpeg)
 
 ---
 
 #### Screenshot 14 — Completed `04-readiness-broken-patch.yaml`
 
-Add your screenshot here.
+![Completed `04-readiness-broken-patch.yaml`](screenshots/Wk-12-Ass-5-scrn-14.jpeg)
 
 ---
 
 #### Screenshot 15 — Output showing the expected stalled rollout or timeout
 
-Add your screenshot here.
+![Output showing the expected stalled rollout](screenshots/Wk-12-Ass-5-scrn-15.jpeg)
 
 ---
 
 #### Screenshot 16 — Deployment or Pod output showing the effect of the broken readiness probe
 
-Add your screenshot here.
+![Deployment or Pod output](screenshots/Wk-12-Ass-5-scrn-16.jpeg)
 
 ---
 
 #### Screenshot 17 — Successful rollout status after restoring the fixed configuration
 
-Add your screenshot here.
+![Successful rollout status](screenshots/Wk-12-Ass-5-scrn-17.jpeg)
 
 ---
 
@@ -236,19 +236,19 @@ Add your screenshot here.
 
 **1. What happened during the successful rolling update?**
 
-Add your answer here.
+During the successful update, Kubernetes created a new ReplicaSet and gradually replaced old Pods only after new Pods became Ready.
 
 **2. Why did Kubernetes create a new ReplicaSet?**
 
-Add your answer here.
+Kubernetes created a new ReplicaSet because the Pod template changed — the image changed.
 
 **3. Why were the new Pods unable to replace the existing healthy Pods after readiness was broken?**
 
-Add your answer here.
+The broken readiness probe kept new Pods NotReady, so they could not replace healthy old Pods.
 
 **4. How does `maxUnavailable: 0` protect availability during this rollout?**
 
-Add your answer here.
+maxUnavailable: 0 protected availability by preventing Kubernetes from removing old healthy Pods before a replacement became Ready.
 
 ---
 
@@ -262,11 +262,11 @@ Share what you learned about Kubernetes readiness probes and how they protect ro
 
 #### Screenshot 18 — Published LinkedIn post
 
-Add your screenshot here.
+![LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 #### Linkedin post link
 
-Add your post link here
+https://lnkd.in/p/dGKrbfqg
 
 ---
 

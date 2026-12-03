@@ -38,11 +38,11 @@ Add your screenshot here.
 
 **1. What problem does a liveness probe solve?**
 
-Add your answer here.
+A liveness probe detects a container that is running but no longer responding correctly, then restarts it.
 
 **2. What is the key difference between a readiness probe and a liveness probe?**
 
-Add your answer here.
+A readiness probe decides whether a Pod can receive traffic; a liveness probe decides whether Kubernetes should restart the container.
 
 ---
 
@@ -68,7 +68,7 @@ Add your screenshot here.
 
 #### Screenshot 4 — Relevant output from `kubectl describe deployment nginx-deployment`
 
-Add your screenshot here.
+![`kubectl describe deployment nginx-deployment`](screenshot)
 
 ---
 
@@ -76,15 +76,15 @@ Add your screenshot here.
 
 **1. How many replicas does this Deployment maintain?**
 
-Add your answer here.
+This Deployment maintains 2 replicas.
 
 **2. Are any health probes configured in the baseline Deployment?**
 
-Add your answer here.
+No readiness or liveness probe is configured.
 
 **3. Why is a baseline useful before adding a liveness probe?**
 
-Add your answer here.
+The baseline shows normal Pod behavior before adding a liveness probe.
 
 ---
 
@@ -118,19 +118,19 @@ Add your screenshot here.
 
 **1. What path and port does the liveness probe check?**
 
-Add your answer here.
+The probe checks GET / on port 80.
 
 **2. What does `initialDelaySeconds: 10` do?**
 
-Add your answer here.
+initialDelaySeconds: 10 waits 10 seconds before the first liveness check.
 
 **3. What does `failureThreshold: 3` mean?**
 
-Add your answer here.
+failureThreshold: 3 means Kubernetes restarts the container after 3 consecutive failed checks.
 
 **4. Does a successful liveness probe control whether a Pod receives traffic? Explain briefly.**
 
-Add your answer here.
+A successful liveness probe does not control traffic routing; that is the role of a readiness probe.
 
 ---
 
@@ -170,19 +170,19 @@ Add your screenshot here.
 
 **1. Why did the liveness probe fail?**
 
-Add your answer here.
+The probe failed because /does-not-exist returns HTTP 404.
 
 **2. What happened after Kubernetes detected repeated liveness-probe failures?**
 
-Add your answer here.
+Kubernetes restarted the container after repeated failures.
 
 **3. What does the RESTARTS column prove?**
 
-Add your answer here.
+The increasing RESTARTS count proves the liveness probe triggered a restart.
 
 **4. How did you restore the Deployment to a stable state?**
 
-Add your answer here.
+You restored stability by changing the probe path back to /.
 
 ---
 
@@ -210,15 +210,15 @@ No specific restart count or CrashLoopBackOff status is required.
 
 **1. What is a restart loop?**
 
-Add your answer here.
+A restart loop happens when a container repeatedly fails its liveness check and keeps getting restarted.
 
 **2. Why can an aggressive liveness probe be harmful?**
 
-Add your answer here.
+Aggressive liveness probes can cause unnecessary restarts.
 
 **3. Why should liveness checks be lightweight and carefully tuned?**
 
-Add your answer here.
+Liveness checks should be lightweight and carefully tuned so temporary issues do not trigger restart loops.
 
 ---
 
@@ -232,11 +232,11 @@ Share what you learned about Kubernetes liveness probes, container restarts, and
 
 #### Screenshot 12 — Published LinkedIn post
 
-Add your screenshot here.
+![LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 #### Linkedin post URL
 
-Add URl here
+https://lnkd.in/p/dGKrbfqg
 
 ---
 
