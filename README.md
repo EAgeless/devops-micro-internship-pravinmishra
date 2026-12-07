@@ -142,7 +142,7 @@ Week 01 → Success Mindset
 | 09 | Ansible | ✅ Completed | ✅ Solved | https://lnkd.in/p/dBrhd5Bi | https://medium.com/@engineerageless/ansible-finally-2d09dc8d692f |
 | 10 | Azure DevOps (CI/CD) | ✅ Completed | ✅ Solved | https://lnkd.in/p/dpV3cRtj | https://medium.com/@engineerageless/-b67cee643f37 |
 | 11 | Docker | ✅ Completed | ✅ Solved | https://lnkd.in/p/dgj8Z7Y2 | https://medium.com/@engineerageless/from-containers-to-the-cloud-my-docker-learning-journey-2a9ac38ced52 |
-| 12 | Kubernetes | ✅ Completed | ✅ Solved | — | — |
+| 12 | Kubernetes | ✅ Completed | ✅ Solved | https://lnkd.in/p/dGKrbfqg | https://medium.com/@engineerageless/my-kubernetes-journey-alive-app-on-azure-ba9a45d1fba1 |
 | 13 | Final Project | ⬜ Not Started | ⏳ Pending | — | — |
 
 **Status:** ⬜ Not Started &nbsp;|&nbsp; 🔄 In Progress &nbsp;|&nbsp; ✅ Completed<br>
