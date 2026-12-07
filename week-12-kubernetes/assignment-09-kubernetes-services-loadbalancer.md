@@ -20,21 +20,37 @@ Create a small AKS cluster for this lab, or connect to an existing approved AKS 
 
 #### Screenshot 1 — Output of `kubectl get nodes` showing ready AKS node(s)
 
-Add your screenshot here.
+![Output of `kubectl get nodes`](screenshots/Wk-12-Ass-9-scrn-1.png)
 
 ### Notes
 
 **1. Why does this lab use a cloud-capable Kubernetes environment such as AKS for the LoadBalancer Service?**
 
-Add your answer here.
+This lab uses a cloud-capable Kubernetes environment such as AKS because a LoadBalancer Service needs a cloud provider to create and manage an external load balancer and public IP address. In AKS, Azure automatically provisions the required Azure networking resources, assigns an external IP, and routes Internet traffic to the NGINX Pods.
+
+A local Kubernetes cluster cannot reliably provide a real, publicly reachable external IP and managed cloud load balancer in the same way. AKS integrates Kubernetes with Azure networking, so the Service can be accessed from outside the cluster through a public endpoint.
 
 **2. What Azure resources can Kubernetes provision when a LoadBalancer Service is created?**
 
-Add your answer here.
+When you create a Kubernetes Service of type LoadBalancer, AKS can provision:
+
+  A Standard SKU Azure Load Balancer
+
+  A public IP address for inbound Internet access
+
+  Load-balancer backend pool configuration that connects the Service to the NGINX Pods
+
+  Network security group rules needed to allow service traffic
+
+  Outbound Internet access through the load balancer and its public IP
+
+In your lab, AKS assigned the public IP 48.216.159.23 to the nginx-service, which allowed curl http://48.216.159.23 to reach NGINX.
 
 **3. Why is it important to delete unused AKS resources after the lab?**
 
-Add your answer here.
+It is important to delete unused AKS resources because they continue to incur Azure charges even when no one is using the application. An AKS cluster uses VMs, managed disks, load balancers, and public IP addresses, all of which can generate costs while running.
+
+Deleting the Resource Group after the lab removes the AKS cluster, node VM, public IP, load balancer, and related resources, preventing unnecessary spending. It also improves resource hygiene and avoids leaving orphaned cloud resources behind.
 
 ---
 
@@ -48,17 +64,30 @@ Create and enter a dedicated directory for the LoadBalancer Service manifests.
 
 #### Screenshot 2 — Terminal showing the output of `pwd` confirming that you are working inside `~/k8s-labs/services/loadbalancer`
 
-Add your screenshot here.
+![showing the output of `pwd`](screenshots/Wk-12-Ass-9-scrn-2.png)
 
 ### Notes
 
 **1. Why is it useful to keep Kubernetes manifests organized in dedicated directories?**
 
-Add your answer here.
+It is useful to keep Kubernetes manifests organized in dedicated directories because it makes the project easier to understand, maintain, and apply. Related YAML files for one application or lab can be stored together, so you can find, edit, version, and deploy them consistently.
+
+It also allows you to apply an entire directory with one command, such as:
+
+kubectl apply -f .
+
+This reduces mistakes and makes it easier to manage multiple resources like Deployments and Services.
+
+
 
 **2. What are the names of the main Deployment and LoadBalancer Service YAML files you will create in this assignment?**
 
-Add your answer here.
+The main Deployment and LoadBalancer Service YAML files you create in this assignment are:
+
+nginx-deployment.yaml
+nginx-service.yaml
+
+nginx-deployment.yaml defines the NGINX Deployment and its Pods. nginx-service.yaml defines the LoadBalancer Service that exposes NGINX through a public IP.
 
 ---
 
@@ -72,27 +101,31 @@ Create a healthy NGINX Deployment with readiness and liveness probes.
 
 #### Screenshot 3 — Completed `00-nginx-deploy.yaml` manifest
 
-Add your screenshot here.
+![Completed `00-nginx-deploy.yaml` manifest](screenshots/WK-12-Ass-9-scrn-3.png)
 
 ---
 
 #### Screenshot 4 — Output showing successful rollout and two ready NGINX Pods
 
-Add your screenshot here.
+![Output showing successful rollout](screenshots/Wk-12-Ass-9-scrn-4.png)
 
 ### Notes
 
 **1. Why must Pods be ready before they should receive public traffic?**
 
-Add your answer here.
+Pods must be ready before receiving public traffic because they may still be starting, loading configuration, or unable to serve requests correctly. Sending traffic to an unready Pod can cause failed requests, slow responses, or a poor user experience. Kubernetes uses readiness to ensure only healthy Pods receive Service traffic.
 
 **2. What is the role of the readiness probe in this Deployment?**
 
-Add your answer here.
+The readiness probe checks whether each NGINX Pod is ready to receive traffic. In the working configuration, it sends an HTTP GET request to / on port 80; if NGINX responds successfully, the Pod is marked Ready and added to the Service endpoints.
+
+In the broken configuration, the probe checked /broken, which NGINX could not serve successfully. Therefore, the new Pod remained NotReady and was not added to the LoadBalancer endpoints.
 
 **3. What is the role of the liveness probe in this Deployment?**
 
-Add your answer here.
+The liveness probe checks whether a container is still healthy and should continue running. If a container repeatedly fails its liveness probe, Kubernetes restarts it.
+
+In this Deployment, the readiness probe was the main probe used to control traffic flow. A liveness probe would be useful if NGINX became permanently unresponsive and needed to be restarted automatically.
 
 ---
 
@@ -106,37 +139,39 @@ Create a public LoadBalancer Service and verify that the NGINX application is re
 
 #### Screenshot 5 — Completed `01-nginx-svc-loadbalancer.yaml` manifest
 
-Add your screenshot here.
+![Completed `01-nginx-svc-loadbalancer.yaml` manifest](screenshots/Wk-12-Ass-9-scrn-5.png)
 
 ---
 
 #### Screenshot 6 — Output showing the Service with an assigned EXTERNAL-IP
 
-Add your screenshot here.
+![showing the Service with an assigned EXTERNAL-IP](screenshots/Wk-12-Ass-9-scrn-6.png)
 
 ---
 
 #### Screenshot 7 — Successful curl output from the public IP
 
-Add your screenshot here.
+![Successful curl output from the public IP](screenshots/Wk-12-Ass-9-scrn-7.png)
 
 ### Notes
 
 **1. What does `type: LoadBalancer` instruct AKS to do?**
 
-Add your answer here.
+'type: LoadBalancer' instructs AKS to create an Azure Load Balancer, configure an external IP address, and connect the Service’s selected Pods to the load-balancer backend pool. This exposes the NGINX application outside the AKS cluster.
 
 **2. What public IP was assigned to your Service?**
 
-Add your answer here.
+The public IP assigned to your Service was:
+
+48.216.159.23
 
 **3. How does the public request eventually reach the NGINX Pods?**
 
-Add your answer here.
+A user sends a request to http://48.216.159.23. The Azure Load Balancer receives the request on port 80, forwards it to a healthy NGINX Pod in the Service’s backend pool, and the Pod returns the NGINX welcome page.
 
 **4. Why should you wait for EXTERNAL-IP before testing the Service?**
 
-Add your answer here.
+You should wait for EXTERNAL-IP because <pending> means Azure has not finished creating or assigning the public IP yet. Testing before the IP is assigned may fail because there is no public endpoint to reach.
 
 ---
 
@@ -150,43 +185,43 @@ Intentionally break readiness and observe how Kubernetes excludes unready Pods f
 
 #### Screenshot 8 — Completed `02-readiness-broken.yaml` patch file
 
-Add your screenshot here.
+![`02-readiness-broken.yaml` patch file](screenshots/Wk-12-Ass-9-scrn-8.png)
 
 ---
 
 #### Screenshot 9 — Output showing the expected incomplete rollout or readiness failure
 
-Add your screenshot here.
+![showing the expected incomplete rollout](screenshots/Wk-12-Ass-9-scrn-9.png)
 
 ---
 
 #### Screenshot 10 — EndpointSlice output showing ready healthy backends and the effect of the readiness failure
 
-Add your screenshot here.
+![EndpointSlice output showing](screenshots/Wk-12-Ass-9-scrn-10.png)
 
 ---
 
 #### Screenshot 11 — Successful public curl response after recovery
 
-Add your screenshot here.
+![Successful public curl response after recovery](screenshots/Wk-12-Ass-9-scrn-11.png)
 
 ### Notes
 
 **1. Why did the rollout not complete?**
 
-Add your answer here.
+The rollout did not complete because the new Pod used a readiness probe pointing to /broken, which NGINX could not serve successfully. The Pod stayed NotReady, so Kubernetes could not consider the rollout complete.
 
 **2. Why can the public endpoint still work while new Pods fail readiness?**
 
-Add your answer here.
+The public endpoint still worked because the old Ready Pods remained in the Service endpoints and continued serving traffic. Kubernetes did not send traffic to the new NotReady Pod.
 
 **3. What would happen if Kubernetes routed traffic to Pods before they were ready?**
 
-Add your answer here.
+If Kubernetes routed traffic to unready Pods, users could receive errors, timeouts, or incomplete responses. The application would appear unstable because some requests would reach Pods that cannot serve them properly.
 
 **4. How did you restore the Deployment successfully?**
 
-Add your answer here.
+You restored the Deployment by applying 03-readiness-fixed.yaml, which changed the readiness probe path from /broken back to /. Kubernetes then replaced the unhealthy Pod with a healthy one, and the rollout completed successfully.
 
 ---
 
@@ -200,27 +235,27 @@ Scale the NGINX Deployment and confirm that more ready Pods become available beh
 
 #### Screenshot 12 — Two ready NGINX Pods verified initially; four ready Pods verified after scaling
 
-Add your screenshot here.
+![Two ready NGINX Pods verified initially](screenshots/Wk-12-Ass-9-scrn-12.png)
 
 ---
 
 #### Screenshot 13 — Successful public curl response after scaling
 
-Add your screenshot here.
+![Successful public curl response](screenshots/Wk-12-Ass-9-scrn-13.png)
 
 ### Notes
 
 **1. What changed after scaling the Deployment from two to four replicas?**
 
-Add your answer here.
+The number of NGINX Pods increased from 2 to 4. All four Pods became Running and 1/1 Ready, giving the Service more capacity to handle requests.
 
 **2. Did the public IP change after scaling? Explain why or why not.**
 
-Add your answer here.
+No, the public IP did not change. Scaling the Deployment only adds or removes Pods behind the same Service; it does not recreate the LoadBalancer or change its assigned public IP.
 
 **3. Why does scaling behind a LoadBalancer Service not require users to change the URL or IP they use?**
 
-Add your answer here.
+Users do not need to change the URL or IP because the LoadBalancer Service provides a stable public endpoint. Kubernetes and Azure automatically route traffic from that endpoint to the current healthy Pods, whether there are 2 or 4 replicas.
 
 ---
 
@@ -234,11 +269,11 @@ Share what you learned about exposing an NGINX application publicly through a Lo
 
 #### Screenshot 14 — Published LinkedIn post about your LoadBalancer lab on AKS
 
-Add your screenshot here.
+![LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 #### LinkedIn post link
 
-Add your link here.
+https://lnkd.in/p/dGKrbfqg
 
 ---
 

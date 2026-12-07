@@ -12,19 +12,19 @@ Deploy the Book Review App as a production-style three-tier application using Ku
 
 ## Submission Details
 
-**Full Name:** Add your full name here.
+**Full Name:** Evangeline Obeta
 
-**Kubernetes Platform:** Add your platform here.
+**Kubernetes Platform:** Azure
 
 **Namespace:** book-review
 
-**Frontend URL or IP:** Add the working endpoint here.
+**Frontend URL or IP:** http://20.72.128.224/
 
-**Access Method:** Public LoadBalancer, Ingress, or documented local access.
+**Access Method:** Public Azure LoadBalancer Service (frontend, port 80) → Nginx sidecar → Next.js; /api requests are proxied to the internal backend Service (ClusterIP, port 3001).
 
-**GitHub Manifests or Helm Chart URL:** Add your repository link here.
+**GitHub Manifests or Helm Chart URL:** https://github.com/EAgeless/devops-micro-internship-pravinmishra.git
 
-**Architecture Diagram:** Add your diagram or link here.
+**Architecture Diagram:** ![Architecture Diagram](screenshots/Wk-12-Ass-10-scrn-3.png)
 
 ---
 
@@ -38,15 +38,13 @@ Prepare the cluster, application source, container images, and tooling needed fo
 
 #### Screenshot 1 — Active Kubernetes context and Ready nodes
 
-Add your screenshot here.
+![Active Kubernetes context and Ready nodes](screenshots/Wk-12-Ass-10-scrn-1.png)
 
 ---
 
 #### Screenshot 2 — If using Helm: Output of `helm version`
 
-Required only if you choose Helm. Skip this screenshot if using YAML manifests.
-
-Add your screenshot here, or write “Not applicable — using YAML manifests.”
+Not applicable
 
 ---
 
@@ -60,7 +58,7 @@ Document the workloads, networking, configuration, storage, and permitted commun
 
 #### Screenshot 3 — Completed Kubernetes architecture diagram
 
-Add your screenshot here.
+![Completed Kubernetes architecture diagram](screenshots/Wk-12-Ass-10-scrn-3.png)
 
 ---
 
@@ -74,13 +72,13 @@ Provide application configuration and credentials without embedding sensitive va
 
 #### Screenshot 4 — ConfigMap configuration or describe output showing non-sensitive values
 
-Add your screenshot here.
+![ConfigMap configuration](screenshots/Wk-12-Ass-10-scrn-4.png)
 
 ---
 
 #### Screenshot 5 — Secret references or describe output showing names and keys without sensitive values
 
-Add your screenshot here.
+![Secret references](screenshots/Wk-12-Ass-10-scrn-5.png)
 
 ---
 
@@ -94,13 +92,13 @@ Provide persistent MySQL storage and allow the backend to connect without exposi
 
 #### Screenshot 6 — Managed MySQL status or MySQL StatefulSet and PVC status
 
-Add your screenshot here.
+![Managed MySQL status](screenshots/Wk-12-Ass-10-scrn-6.png)
 
 ---
 
 #### Screenshot 7 — Successful database connectivity or schema verification with credentials hidden
 
-Add your screenshot here.
+![Successful database connectivity](screenshots/Wk-12-Ass-10-scrn-7.png)
 
 ---
 
@@ -114,7 +112,7 @@ Run one or two Node.js/Express backend replicas on port 3001 and expose them thr
 
 #### Screenshot 8 — Backend Deployment, ready Pods, and internal Service
 
-Add your screenshot here.
+![Backend Deployment, ready Pods, and internal Service](screenshots/Wk-12-Ass-10-scrn-8.png)
 
 ---
 
@@ -122,7 +120,7 @@ Add your screenshot here.
 
 If the application does not log successful database connections, provide a successful database-backed request alongside the startup logs.
 
-Add your screenshot here.
+![Backend startup logs](screenshots/Wk-12-Ass-10-scrn-9.png)
 
 ---
 
@@ -136,13 +134,13 @@ Run the Next.js frontend behind Nginx on port 80 and proxy API requests to the i
 
 #### Screenshot 10 — Frontend Deployment and Ready Pods
 
-Add your screenshot here.
+![Frontend Deployment and Ready Pods](screenshots/Wk-12-Ass-10-scrn-10.png)
 
 ---
 
 #### Screenshot 11 — Nginx reverse-proxy configuration showing the internal backend Service name and port 3001
 
-Add your screenshot here.
+![Nginx reverse-proxy configuration](screenshots/Wk-12-Ass-10-scrn-11.png)
 
 ---
 
@@ -156,13 +154,13 @@ Expose the frontend and enforce the intended communication path between applicat
 
 #### Screenshot 12 — Frontend LoadBalancer or Ingress configuration and assigned endpoint, or documented local access method
 
-Add your screenshot here.
+![Frontend LoadBalancer or Ingress](screenshots/Wk-12-Ass-10-scrn-12.png)
 
 ---
 
 #### Screenshot 13 — Internal backend Service and NetworkPolicy or equivalent restriction, with access-test evidence
 
-Add your screenshot here.
+![Internal backend Service and NetworkPolicy](screenshots/Wk-12-Ass-10-scrn-13.png)
 
 ---
 
@@ -176,31 +174,34 @@ Prove that the frontend, backend, and MySQL database work together and collect o
 
 #### Screenshot 14 — `kubectl get all` output for the book-review namespace
 
-Add your screenshot here.
+![`kubectl get all` output](screenshots/Wk-12-Ass-10-scrn-14.png)
 
 ---
 
 #### Screenshot 15 — Functional Book Review App in the browser with the URL visible, including evidence of a successful user flow
 
-Add your screenshot here.
+![Functional Book Review App in the browser](screenshots/Wk-12-Ass-10-scrn-15.png)
 
 ---
 
 #### Screenshot 16 — Frontend or Nginx container logs
 
-Add your screenshot here.
+![Frontend or Nginx container logs](screenshots/Wk-12-Ass-10-scrn-16A.png)
+
+
+![Frontend or Nginx container logs](screenshots/Wk-12-Ass-10-scrn-16B.png)
 
 ---
 
 #### Screenshot 17 — Backend logs and evidence of a successful database-backed operation
 
-Add your screenshot here.
+![Backend logs and evidence of a successful database-backed](screenshots/Wk-12-Ass-10-scrn-17.png)
 
 ---
 
 #### Screenshot 18 — Optional: Kubernetes dashboard
 
-Add your screenshot here, or write “Not attempted.”
+![Kubernetes dashboard](screenshots/Wk-12-Ass-10-scrn-18.png)
 
 Multiple images may be included under a screenshot number when needed to demonstrate the complete user flow.
 
@@ -216,7 +217,7 @@ Add selected improvements without breaking the required three-tier architecture.
 
 #### Screenshot 19 — Optional: Evidence of selected Helm, HPA, probe, or TLS improvements
 
-Add your screenshot here, or write “Not attempted.”
+Not applicable
 
 ---
 
@@ -230,11 +231,11 @@ Explain your three-tier architecture, demonstrate the working application, and s
 
 #### Screenshot 20 — Published LinkedIn post about your Book Review App deployment on Kubernetes
 
-Add your screenshot here.
+![LinkedIn post](screenshots/Wk-12-Ass-Lnkdn.jpeg)
 
 ### LinkedIn Post URL
 
-Add your published LinkedIn post URL here.
+https://lnkd.in/p/dGKrbfqg
 
 ---
 
@@ -244,31 +245,59 @@ Add your published LinkedIn post URL here.
 
 Describe the application components and user flows you successfully deployed and tested.
 
-Add your summary here.
+I deployed the Book Review App to Azure Kubernetes Service in the book-review namespace as three tiers. The Next.js frontend runs with an Nginx container in the same Pod and is exposed through a public Azure LoadBalancer Service. The Node.js/Express backend runs as 2 replicas behind an internal ClusterIP Service on port 3001. MySQL 8.0 runs as a StatefulSet with a 1Gi PersistentVolumeClaim, reached through an internal headless Service. Configuration comes from a ConfigMap and credentials from a Secret. A NetworkPolicy allows traffic to the backend only from the frontend.
+
+I tested the full user flow in the browser at the LoadBalancer IP. Registration returned 201, login returned 200, and the home page loaded the book list from the backend and database. The Nginx and backend logs and kubectl get all confirmed all Pods were running.
 
 ## Issues and Fixes
 
 Describe the main issues encountered, their causes, and how you resolved them.
 
-Add your summary here.
+VM size not allowed: az aks create failed because the chosen VM size wasn't permitted for my subscription in the region. I picked a size that my subscription allowed.
+
+ImagePullBackOff: the Deployments used placeholder images. I built the backend and frontend images, pushed them to Docker Hub under lowercase repository names, and updated the manifests.
+
+Docker push failures: the push failed with broken pipe and TLS handshake timeout on a large layer. Re-running the push until the layer finished fixed it.
+
+504 Gateway Timeout: Nginx proxied page requests to the frontend Service instead of the Next.js container in the same Pod. I changed the target to localhost:3000.
+
+CORS error: the backend rejected the browser origin because ALLOWED_ORIGINS in the ConfigMap was http://localhost:3000. I patched it to the frontend IP and restarted the backend.
+
+Next.js chunk error: the frontend runs the Next.js dev server, and with two replicas the page and its chunks could come from different Pods. I scaled the frontend to one replica.
+
+API 404s: the frontend called paths without /api while the backend serves routes under /api. I updated the Nginx ConfigMap to rewrite /users, /books and /reviews to /api/... and to accept /api/api/...
 
 ## Tools and Sources Used
 
 List the documentation and tools that helped you complete the assignment.
 
-Add your tools and sources here.
+Azure CLI and Azure Kubernetes Service
+
+kubectl, with Kubernetes ConfigMaps, Secrets, StatefulSets, Services and NetworkPolicies
+
+Docker and Docker Hub
+
+Nginx, Next.js, Node.js/Express and MySQL 8.0
+
+Git and GitHub
+
+Source application: https://github.com/pravinmishraaws/book-review-app
+
+Perplexity AI, used as a troubleshooting assistant
 
 ## Optional Improvements
 
 Describe any optional improvements implemented, or write “Not attempted.”
 
-Add your summary here.
+Not attempted.
 
 ## Cleanup or Reuse Plan
 
 State which resources were removed or why the environment is being retained.
 
-Add your cleanup status or reuse plan here.
+I deleted the Azure resource group containing the AKS cluster, which removed the nodes, LoadBalancer public IP, and persistent disk. The Docker Hub images and the GitHub repository with the manifests are kept as evidence. The frontend IP in the report no longer responds after cleanup.
+
+Before you submit, run az group exists --name evangeline-book-review-rg. It should print false. If you used a different group name, use that instead.
 
 ---
 
