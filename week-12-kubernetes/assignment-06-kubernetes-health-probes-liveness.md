@@ -30,7 +30,7 @@ Create and enter a dedicated directory for the liveness-probe lab.
 
 #### Screenshot 1 — Terminal showing that you are working inside `~/k8s-labs/health-probes-liveness`
 
-Add your screenshot here.
+![inside `~/k8s-labs/health-probes-liveness`](screenshots/Wk-12-Ass-6-scrn-1.jpeg)
 
 ---
 
@@ -56,19 +56,19 @@ Create a baseline NGINX Deployment with two replicas and no health probes.
 
 #### Screenshot 2 — Completed `00-nginx-deploy-baseline.yaml` manifest
 
-Add your screenshot here.
+![Completed `00-nginx-deploy-baseline.yaml` manifest](screenshots/Wk-12-Ass-6-scrn-2.jpeg)
 
 ---
 
 #### Screenshot 3 — Output showing a successful rollout and two running NGINX Pods
 
-Add your screenshot here.
+![successful rollout](screenshots/Wk-12-Ass-6-scrn-3.jpeg)
 
 ---
 
 #### Screenshot 4 — Relevant output from `kubectl describe deployment nginx-deployment`
 
-![`kubectl describe deployment nginx-deployment`](screenshot)
+![`kubectl describe deployment nginx-deployment'](screenshots/Wk-12-Ass-6-scrn-4.jpeg)
 
 ---
 
@@ -98,19 +98,19 @@ Add an HTTP liveness probe so Kubernetes can periodically check whether the NGIN
 
 #### Screenshot 5 — Completed `01-nginx-deploy-liveness.yaml` manifest showing the liveness probe
 
-Add your screenshot here.
+![manifest showing the liveness probe](screenshots/Wk-12-Ass-6-scrn-5.jpeg)
 
 ---
 
 #### Screenshot 6 — Output showing successful rollout and running Pods
 
-Add your screenshot here.
+![uccessful rollout and running Pods](screenshots/Wk-12-Ass-6-scrn-6.jpeg)
 
 ---
 
 #### Screenshot 7 — Pod description showing liveness-probe details
 
-Add your screenshot here.
+![showing liveness-probe details](screenshots/Wk-12-Ass-6-scrn-7.jpeg)
 
 ---
 
@@ -144,25 +144,25 @@ Intentionally make the liveness probe fail and observe Kubernetes restart the un
 
 #### Screenshot 8 — `02-nginx-liveness-broken.yaml` showing `/does-not-exist`
 
-Add your screenshot here.
+![`02-nginx-liveness-broken.yaml`](screenshots/Wk-12-Ass-6-scrn-8.jpeg)
 
 ---
 
 #### Screenshot 9 — Pod output showing an increased RESTARTS count
 
-Add your screenshot here.
+![showing an increased RESTARTS count](screenshots/Wk-12-Ass-6-scrn-9.jpeg)
 
 ---
 
 #### Screenshot 10 — Pod description showing liveness-probe failure events or restart details
 
-Add your screenshot here.
+![showing liveness-probe failure](screenshots/Wk-12-Ass-6-scrn-10.jpeg)
 
 ---
 
 #### Screenshot 11 — Output showing stable running Pods after applying the fixed configuration
 
-Add your screenshot here.
+![showing stable running Pods](screenshots/Wk-12-Ass-6-scrn-11.jpeg)
 
 ---
 

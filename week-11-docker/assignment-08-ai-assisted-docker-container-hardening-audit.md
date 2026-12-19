@@ -32,7 +32,7 @@ Add a terminal screenshot showing your full name and both supplied files:
 docker-audit.sh
 SKILL.md
 ```
-
+![Audit Workspace Files](screenshots/Wk-11-Ass-8-scrn-1.png)
 
 ---
 
@@ -48,7 +48,7 @@ Add the supplied `docker-audit` skill to Claude Code and confirm that it is avai
 
 Add a screenshot of Claude Code showing `docker-audit` in the available skill list.
 
-
+![Docker Audit Skill](screenshots/Wk-11-Ass-8-scrn-2.png)
 ---
 
 # Task 3 — Validate the Audit Script
@@ -68,7 +68,7 @@ Add a terminal screenshot showing:
 - Your full name
 - The usage message displayed when the script runs without a container name
 
-
+![Script Validation](screenshots/Wk-11-Ass-8-scrn-3.png)
 ---
 
 # Task 4 — Run the Initial Docker Security Audit
@@ -87,14 +87,14 @@ Add a terminal screenshot showing:
 - `docker ps`
 - The audit command using the selected target container name
 
-
+![Selected Target Container](screenshots/Wk-11-Ass-8-scrn-4.png)
 ---
 
 #### Screenshot 5 — Initial Audit Results
 
 Add a terminal screenshot showing the initial Docker audit results.
 
-
+![Initial Audit Results](screenshots/Wk-11-Ass-8-scrn-5.png)
 ---
 
 # Task 5 — Use AI Assistance to Understand the Findings
@@ -114,7 +114,7 @@ Add a Claude Code screenshot showing:
 - Recommended manual fix
 - Verification method
 
-
+![Audit Explanation and Recommended Fix](screenshots/Wk-11-Ass-8-scrn-6.png)
 ---
 
 # Task 6 — Apply One Container-Hardening Fix
@@ -129,14 +129,14 @@ Manually fix one WARN or FAIL finding from the initial audit.
 
 Add a screenshot of the updated Dockerfile or `docker-compose.yml` showing the selected hardening fix.
 
-
+![Hardening Configuration Change](screenshots/Wk-11-Ass-8-scrn-7.png)
 ---
 
 #### Screenshot 8 — Updated Service Running
 
 Add a terminal screenshot showing your full name and the rebuilt or recreated service/container running successfully.
 
-
+![Updated Service Running](screenshots/Wk-11-Ass-8-scrn-8.png)
 ---
 
 # Task 7 — Re-Run the Audit and Compare Results
@@ -155,7 +155,7 @@ Add a terminal screenshot showing:
 - The updated running container
 - The final audit report
 
-
+![Final Audit Results](screenshots/Wk-11-Ass-8-scrn-9.png)
 ---
 
 ### Before-and-After Comparison
@@ -184,7 +184,7 @@ Create a LinkedIn post about the container security checks you performed, one ha
 
 Add a screenshot of the published LinkedIn post, including the final audit result.
 
-
+![LinkedIn Post](screenshots/Wk-11-Lnkdn.jpeg)
 ---
 
 # Submission Instructions
